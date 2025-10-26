@@ -1,0 +1,117 @@
+@startuml Strategy Pattern - Sorting Example
+
+' Setting skin parameters
+skinparam defaultFontSize 12
+skinparam classBackgroundColor #E8F4F8
+skinparam classArrowColor #2E86AB
+skinparam classBorderColor #1B4332
+
+' Strategy Interface
+class SortStrategy {
+    {abstract} +sort(vector<int>& arr) : void
+    {abstract} +getName() : string
+    {abstract} ~SortStrategy()
+    --
+    <b>Abstract interface</b>
+    <i>Defines the contract for all sorting strategies</i>
+}
+
+' Concrete Strategies
+class BubbleSortStrategy {
+    +sort(vector<int>& arr) : void
+    +getName() : string
+    --
+    <b>Implementation:</b>
+    Compares adjacent elements
+    Swaps if out of order
+    Time complexity: O(n²)
+}
+
+class InsertionSortStrategy {
+    +sort(vector<int>& arr) : void
+    +getName() : string
+    --
+    <b>Implementation:</b>
+    Builds sorted array one item at a time
+    Inserts element in correct position
+    Time complexity: O(n²)
+}
+
+class SelectionSortStrategy {
+    +sort(vector<int>& arr) : void
+    +getName() : string
+    --
+    <b>Implementation:</b>
+    Finds minimum element repeatedly
+    Places it in correct position
+    Time complexity: O(n²)
+}
+
+' Context Class
+class SortingContext {
+    -strategy : SortStrategy&
+    --
+    +SortingContext(strat : SortStrategy&)
+    +executeSort(arr : vector<int>&) : void
+    +getStrategyName() : string
+    --
+    <b>Context:</b>
+    Holds reference to strategy
+    Delegates sorting to strategy
+    Doesn't know implementation details
+}
+
+' Helper function
+class Helper {
+    +printArray(arr : vector<int>&) : void
+    --
+    <i>Utility function</i>
+}
+
+' Relationships
+SortStrategy <|.. BubbleSortStrategy : implements
+SortStrategy <|.. InsertionSortStrategy : implements
+SortStrategy <|.. SelectionSortStrategy : implements
+
+SortingContext *-- SortStrategy : uses\n(delegates to)
+SortingContext ..> Helper : uses
+
+' Notes
+note right of SortStrategy
+    <b>Interface/Abstract Class</b>
+    
+    All sorting algorithms implement
+    this common interface.
+end note
+
+note bottom of SortingContext
+    <b>Context Pattern Role:</b>
+    
+    • Stores strategy reference
+    • Can switch strategies at runtime
+    • Client doesn't need to know
+      implementation details
+end note
+
+note right of BubbleSortStrategy
+    <b>Bubble Sort</b>
+    
+    Simple but slow
+    Good for learning
+end note
+
+note right of InsertionSortStrategy
+    <b>Insertion Sort</b>
+    
+    Efficient for small arrays
+    Stable sort
+end note
+
+note right of SelectionSortStrategy
+    <b>Selection Sort</b>
+    
+    Finds minimum repeatedly
+    Always n² operations
+end note
+
+@enduml
